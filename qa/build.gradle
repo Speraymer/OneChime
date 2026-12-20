@@ -1,0 +1,14 @@
+buildscript {
+ repositories { google(); mavenCentral() }
+ dependencies { classpath 'com.android.tools.build:gradle:8.7.2' }
+}
+apply plugin: 'com.android.application'
+repositories { mavenCentral(); google() }
+android {
+ namespace 'local.onechime.wx'
+ compileSdk 35
+ defaultConfig { applicationId 'local.onechime.wx'; minSdkVersion 28; targetSdkVersion 34 }
+ sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs=['src']; res.srcDirs=['res'] }; test {java.srcDirs=['qa']} }
+ testOptions { unitTests { includeAndroidResources = true; all { systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'; testLogging { events 'passed','skipped','failed'; exceptionFormat 'full' } } } }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.14.1' }
